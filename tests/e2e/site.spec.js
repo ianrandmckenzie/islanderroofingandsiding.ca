@@ -1,6 +1,22 @@
 import { expect, test } from '@playwright/test';
 
 test.describe('site shell', () => {
+  test('loads IBM Plex Sans for the page typography', async ({ page }) => {
+    await page.goto('/');
+    await page.evaluate(() => document.fonts.ready);
+
+    const typography = await page.evaluate(() => {
+      const bodyStyles = getComputedStyle(document.body);
+      return {
+        fontFamily: bodyStyles.fontFamily,
+        loaded: document.fonts.check('16px "IBM Plex Sans"'),
+      };
+    });
+
+    expect(typography.fontFamily).toContain('IBM Plex Sans');
+    expect(typography.loaded).toBe(true);
+  });
+
   test('renders the home page and persists the theme toggle', async ({ page }) => {
     await page.goto('/');
 

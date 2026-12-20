@@ -4,23 +4,25 @@
 @variant dark (&:where(.dark, .dark *));
 
 @font-face {
-  font-family: 'Tahoma Local';
-  src: url('/fonts/Tahoma.ttf') format('truetype');
-  font-weight: 400;
+  font-family: 'IBM Plex Sans';
+  src: url('/fonts/IBMPlexSans-VariableFont_wdth,wght.ttf') format('truetype');
+  font-weight: 100 900;
+  font-stretch: 75% 100%;
   font-style: normal;
   font-display: swap;
 }
 
 @font-face {
-  font-family: 'Tahoma Local';
-  src: url('/fonts/Tahoma Bold.ttf') format('truetype');
-  font-weight: 700;
-  font-style: normal;
+  font-family: 'IBM Plex Sans';
+  src: url('/fonts/IBMPlexSans-Italic-VariableFont_wdth,wght.ttf') format('truetype');
+  font-weight: 100 900;
+  font-stretch: 75% 100%;
+  font-style: italic;
   font-display: swap;
 }
 
 @theme {
-  --font-sans: 'Tahoma Local', Tahoma, sans-serif;
+  --font-sans: 'IBM Plex Sans', 'IBM Plex Sans Fallback', sans-serif;
 }
 
 :root {
